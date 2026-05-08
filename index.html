@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process Flow Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <h1 class="brand"><span class="brand-icon">&#9671;</span> Process Flow Visualizer</h1>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#import">Import</a></li>
+            <li><a href="#projects">My Diagrams</a></li>
+            <li><a href="#export">Export</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section id="dashboard" class="hero section">
+        <span class="hero-eyebrow">Process Flow Visualizer</span>
+        <h2>Process text <em>in</em>, clear diagrams <em>out</em></h2>
+        <p>
+          Upload or paste a process document and get an interactive flowchart in seconds &mdash; then edit, export, and share.
+        </p>
+        <div class="hero-stats" aria-label="App highlights">
+          <article>
+            <span class="stat-icon">&#9889;</span>
+            <strong>Import &amp; Generate</strong>
+            <span>Paste text or upload a file and get a diagram instantly</span>
+          </article>
+          <article>
+            <span class="stat-icon">&#9998;</span>
+            <strong>Edit &amp; Refine</strong>
+            <span>Update nodes, labels, and connections in&nbsp;place</span>
+          </article>
+          <article>
+            <span class="stat-icon">&#128228;</span>
+            <strong>Export &amp; Share</strong>
+            <span>Save locally, download PNG, or copy share&nbsp;data</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Step-by-step workflow -->
+      <div class="steps-flow">
+
+        <!-- ── Step 1: Import ── -->
+        <section id="import" class="step-section section" aria-labelledby="import-title">
+          <div class="step-header">
+            <span class="step-badge">1</span>
+            <div>
+              <h2 id="import-title">Import Your Document</h2>
+              <p class="step-subtitle">Paste process text, upload a file, or load a built-in sample to get started.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <form id="import-form" novalidate>
+              <div class="import-grid">
+                <div class="import-main">
+                  <label for="doc-title">Diagram title</label>
+                  <input id="doc-title" name="docTitle" type="text" maxlength="80" placeholder="e.g. Employee Onboarding" required />
+
+                  <label for="doc-text">Paste process content</label>
+                  <textarea
+                    id="doc-text"
+                    name="docText"
+                    rows="8"
+                    placeholder="Start&#10;Collect candidate details&#10;Validate documents&#10;If documents are complete then create account else request missing docs&#10;End"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="import-side">
+                  <div class="import-option">
+                    <span class="option-label">Upload file</span>
+                    <p class="helper-text">Supports .txt, .md, .docx</p>
+                    <input id="doc-file" name="docFile" type="file" accept=".txt,.md,.docx,.doc" />
+                  </div>
+                  <div class="import-option">
+                    <span class="option-label">Or try a sample</span>
+                    <select id="sample-select" name="sampleSelect">
+                      <option value="">Choose a sample&hellip;</option>
+                      <option value="onboarding">Employee onboarding process</option>
+                      <option value="incident">Production incident response</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="submit" id="generate-btn">Generate Diagram &rarr;</button>
+                <button type="button" id="clear-btn" class="secondary">Clear</button>
+              </div>
+
+              <p id="form-message" class="status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+        <div class="step-connector" aria-hidden="true"></div>
+
+        <!-- ── Step 2: Visualize ── -->
+        <section class="step-section section" aria-labelledby="diagram-title">
+          <div class="step-header">
+            <span class="step-badge">2</span>
+            <div>
+              <h2 id="diagram-title">Visualize the Flow</h2>
+              <p class="step-subtitle">Your generated diagram appears here. Zoom, pan, and click any node to select it.</p>
+            </div>
+          </div>
+
+          <div class="panel" id="diagram-workspace">
+            <div class="toolbar" role="group" aria-label="Diagram controls">
+              <button type="button" id="zoom-in" class="secondary">+ Zoom In</button>
+              <button type="button" id="zoom-out" class="secondary">− Zoom Out</button>
+              <button type="button" id="reset-view" class="secondary">Reset View</button>
+              <span id="zoom-level" class="chip">100%</span>
+            </div>
+
+            <div id="diagram-canvas-wrap" class="diagram-canvas-wrap" aria-label="Generated process diagram" tabindex="0">
+              <svg id="diagram-canvas" width="1200" height="760" role="img" aria-label="Process diagram"></svg>
+            </div>
+
+            <p id="diagram-guidance" class="helper-text">
+              Generate a diagram in Step 1 to begin. Click any node to select it for editing.
+            </p>
+          </div>
+        </section>
+
+        <div class="step-connector" aria-hidden="true"></div>
+
+        <!-- ── Step 3: Edit & Refine ── -->
+        <section class="step-section section" aria-labelledby="edit-title">
+          <div class="step-header">
+            <span class="step-badge">3</span>
+            <div>
+              <h2 id="edit-title">Edit &amp; Refine</h2>
+              <p class="step-subtitle">Fine-tune node labels, types, and connection conditions until the diagram is accurate.</p>
+            </div>
+          </div>
+
+          <div class="edit-grid">
+            <div class="panel">
+              <h3>Selected Node</h3>
+              <form id="edit-form" novalidate>
+                <label for="node-label">Node label</label>
+                <input id="node-label" type="text" disabled placeholder="Click a node in the diagram" />
+
+                <label for="node-type">Node type</label>
+                <select id="node-type" disabled>
+                  <option value="step">Step</option>
+                  <option value="decision">Decision</option>
+                  <option value="start">Start</option>
+                  <option value="end">End</option>
+                </select>
+
+                <div class="actions">
+                  <button type="submit" id="save-node" disabled>Apply Changes</button>
+                </div>
+              </form>
+              <p id="edit-message" class="status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="panel">
+              <h3>Flow Connection</h3>
+              <form id="connection-form" novalidate>
+                <label for="connection-select">Connection</label>
+                <select id="connection-select" disabled></select>
+
+                <label for="condition-label">Condition label (optional)</label>
+                <input id="condition-label" type="text" disabled placeholder="e.g. Yes / No" />
+
+                <div class="actions">
+                  <button type="submit" id="save-connection" disabled>Apply Changes</button>
+                </div>
+              </form>
+              <p id="connection-message" class="status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="step-connector" aria-hidden="true"></div>
+
+        <!-- ── Step 4: Save, Export & Share ── -->
+        <section id="export" class="step-section section" aria-labelledby="export-title">
+          <div class="step-header">
+            <span class="step-badge">4</span>
+            <div>
+              <h2 id="export-title">Save, Export &amp; Share</h2>
+              <p class="step-subtitle">Persist your work locally, download as PNG, or copy shareable metadata.</p>
+            </div>
+          </div>
+
+          <div class="export-row">
+            <div class="panel export-card">
+              <span class="export-icon">&#128190;</span>
+              <strong>Save Diagram</strong>
+              <p>Store in browser for later</p>
+              <button type="button" id="save-project">Save</button>
+            </div>
+            <div class="panel export-card">
+              <span class="export-icon">&#128247;</span>
+              <strong>Export PNG</strong>
+              <p>Download as an image file</p>
+              <button type="button" id="export-png" class="secondary">Export</button>
+            </div>
+            <div class="panel export-card">
+              <span class="export-icon">&#128279;</span>
+              <strong>Copy Share Text</strong>
+              <p>Clipboard-ready metadata</p>
+              <button type="button" id="share-json" class="secondary">Copy</button>
+            </div>
+          </div>
+          <p id="export-message" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+      </div><!-- /.steps-flow -->
+
+      <!-- Saved Projects -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="panel">
+          <h2 id="projects-title">My Diagrams / Projects</h2>
+          <p class="helper-text">Saved locally in your browser. Click Open to reload a previous diagram.</p>
+          <ul id="saved-list" class="saved-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
